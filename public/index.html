@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Room Booking System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏨 Hotel Booking</h1>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('customer')" class="nav-link active">Book a Room</a>
+                <a href="#" onclick="showSection('admin')" class="nav-link">Admin Panel</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Customer Section -->
+    <div id="customer-section" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h2>Find Your Perfect Stay</h2>
+                <p>Search and book rooms at the best hotels in India</p>
+            </div>
+
+            <!-- Search Form -->
+            <div class="card">
+                <h3>Search Available Rooms</h3>
+                <form id="search-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="location" placeholder="e.g., Mumbai" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-in Date</label>
+                            <input type="date" id="checkInDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out Date</label>
+                            <input type="date" id="checkOutDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Guests</label>
+                            <input type="number" id="guestCount" min="1" value="2" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search Rooms</button>
+                </form>
+            </div>
+
+            <!-- Search Results -->
+            <div id="search-results" class="results-grid"></div>
+
+            <!-- Booking Form -->
+            <div id="booking-form-container" class="card" style="display: none;">
+                <h3>Complete Your Booking</h3>
+                <form id="booking-form" class="form">
+                    <input type="hidden" id="booking-roomId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="customerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="customerPhone" placeholder="+91XXXXXXXXXX" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    <button type="button" onclick="cancelBooking()" class="btn btn-secondary">Cancel</button>
+                </form>
+            </div>
+
+            <!-- Booking Confirmation -->
+            <div id="booking-confirmation" class="card success-card" style="display: none;">
+                <h3>✅ Booking Confirmed!</h3>
+                <div id="confirmation-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Section -->
+    <div id="admin-section" class="section">
+        <div class="container">
+            <h2>Admin Panel</h2>
+            
+            <!-- Add Room Form -->
+            <div class="card">
+                <h3>Add New Room</h3>
+                <form id="add-room-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Room Number</label>
+                            <input type="text" id="admin-roomNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Room Type</label>
+                            <select id="admin-roomType" required>
+                                <option value="Standard">Standard</option>
+                                <option value="Deluxe">Deluxe</option>
+                                <option value="Suite">Suite</option>
+                                <option value="Presidential">Presidential</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Capacity</label>
+                            <input type="number" id="admin-capacity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Floor</label>
+                            <input type="number" id="admin-floor" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Base Price (₹)</label>
+                            <input type="number" id="admin-basePrice" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="admin-location" placeholder="e.g., Mumbai" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hotel Name</label>
+                            <input type="text" id="admin-hotelName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amenities (comma-separated)</label>
+                            <input type="text" id="admin-amenities" placeholder="WiFi, AC, TV" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Room</button>
+                </form>
+            </div>
+
+            <!-- Rooms List -->
+            <div class="card">
+                <h3>All Rooms</h3>
+                <button onclick="loadAllRooms()" class="btn btn-secondary">Refresh List</button>
+                <div id="admin-rooms-list" class="table-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
